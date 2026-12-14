@@ -1,0 +1,22 @@
+# Kampanya Çıktı Template
+
+- Müşteri adı:
+- Platform:
+- Kampanya adı:
+- Kampanya amacı:
+- Kampanya durumu: Taslak / duraklatılmış / öneri
+- Günlük bütçe:
+- Süre:
+- Lokasyon:
+- Hedef kitle:
+- Kampanya yapısı:
+- Reklam grupları:
+- Anahtar kelimeler:
+- Negatif kelimeler:
+- Reklam başlıkları:
+- Reklam açıklamaları:
+- Görsel/video briefleri:
+- Landing page:
+- Kontrol listesi:
+- Kullanıcının onaylaması gereken noktalar:
+- Sonraki öneriler:

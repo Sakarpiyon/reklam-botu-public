@@ -1,0 +1,36 @@
+secrets/
+*.env
+.env
+.env.*
+credentials*
+token*
+refresh_token*
+api_key*
+C:/src/secrets/
+C:\\src\\secrets\\
+platform-erisim*
+sifre*
+password*
+private*
+*.key
+*.pem
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# App/runtime output
+node_modules/
+.next/
+out/
+dist/
+*.tsbuildinfo
+.next-dev*.log
+
+# Local database
+prisma/*.db
+prisma/*.db-journal
+prisma/*.db-shm
+prisma/*.db-wal

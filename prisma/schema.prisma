@@ -1,0 +1,146 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  MANAGER
+  VIEWER
+}
+
+enum ClientStatus {
+  ACTIVE
+  PASSIVE
+}
+
+enum Platform {
+  GOOGLE_ADS
+  META_ADS
+  LINKEDIN_ADS
+}
+
+enum CampaignStatus {
+  DRAFT
+  ONGOING
+  PAUSED
+  COMPLETED
+  ARCHIVED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  username     String   @unique
+  passwordHash String
+  role         UserRole @default(ADMIN)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Client {
+  id               String         @id @default(cuid())
+  slug             String         @unique
+  name             String
+  status           ClientStatus   @default(ACTIVE)
+  sector           String?
+  salesModel       String?
+  website          String?
+  products         String?
+  targetAudience   String?
+  targetLocation   String?
+  adGoal           String?
+  dailyBudget      Int?
+  monthlyBudget    Int?
+  campaignDuration String?
+  landingPage      String?
+  instagram        String?
+  linkedin         String?
+  bannedPhrases    String?
+  notes            String?
+  platforms        ClientPlatform[]
+  campaigns        Campaign[]
+  reports          Report[]
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+}
+
+model ClientPlatform {
+  id          String   @id @default(cuid())
+  clientId    String
+  platform    Platform
+  accountName String?
+  accountId   String?
+  accountEmail String?
+  dailyBudget Int?
+  monthlyBudget Int?
+  campaignGoal String?
+  landingPage String?
+  targetLocations String?
+  targetAudience String?
+  conversionAction String?
+  bidStrategy String?
+  keywordThemes String?
+  negativeKeywords String?
+  sellingPoints String?
+  notes       String?
+  isActive    Boolean  @default(true)
+  client      Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([clientId, platform])
+}
+
+model Campaign {
+  id             String           @id @default(cuid())
+  clientId       String
+  platform       Platform
+  name           String
+  objective      String?
+  status         CampaignStatus   @default(DRAFT)
+  budget         Int?
+  duration       String?
+  location       String?
+  targetAudience String?
+  landingPage    String?
+  summary        String?
+  startsAt       DateTime?
+  endsAt         DateTime?
+  client         Client           @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  outputs        CampaignOutput[]
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+}
+
+model CampaignOutput {
+  id         String   @id @default(cuid())
+  campaignId String
+  title      String
+  content    String
+  campaign   Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Report {
+  id          String   @id @default(cuid())
+  clientId    String
+  platform    Platform
+  title       String
+  periodStart DateTime?
+  periodEnd   DateTime?
+  spend       Int?
+  impressions Int?
+  clicks      Int?
+  conversions Int?
+  summary     String?
+  actionItems String?
+  client      Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

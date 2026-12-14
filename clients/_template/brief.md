@@ -1,0 +1,22 @@
+# Brief
+
+- Firma adı:
+- Sektör:
+- Satış modeli:
+- Web sitesi:
+- Ürün/hizmetler:
+- Hedef müşteri:
+- Hedef lokasyon:
+- Reklam hedefi:
+- Platformlar:
+- Günlük/aylık bütçe:
+- Kampanya süresi:
+- Landing page:
+- Instagram hesabı:
+- LinkedIn sayfası:
+- Google Ads notları:
+- Meta Ads notları:
+- LinkedIn Ads notları:
+- Kullanılmayacak ifadeler:
+- Özel notlar:
+- Son güncelleme tarihi:

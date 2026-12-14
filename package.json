@@ -1,0 +1,47 @@
+{
+  "name": "reklam-botu",
+  "version": "1.0.0",
+  "description": "Reklam Botu, yerelde çalışan bir reklam operasyon asistanı projesidir. Amaç Google Ads, Meta / Instagram Ads ve LinkedIn Ads için müşteri bilgilerini düzenli saklamak, tekrar eden brief sorularını azaltmak ve kampanya taslaklarını güvenli biçimde üretmektir.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "prisma:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "db:seed": "tsx prisma/seed.ts",
+    "db:studio": "prisma studio"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sakarpiyon/reklam-botu-public.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Sakarpiyon/reklam-botu-public/issues"
+  },
+  "homepage": "https://github.com/Sakarpiyon/reklam-botu-public#readme",
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.0",
+    "next": "^16.2.7",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.1",
+    "@types/react": "^19.2.16",
+    "@types/react-dom": "^19.2.3",
+    "eslint": "^9.39.4",
+    "eslint-config-next": "^16.2.7",
+    "prisma": "^6.19.0",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3"
+  }
+}
